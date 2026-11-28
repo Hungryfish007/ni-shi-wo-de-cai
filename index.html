@@ -88,6 +88,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #pad{left:12px;bottom:12px;display:none;gap:10px}
 #pad button{width:64px;height:64px;font-size:26px;padding:0}
 @media (pointer:coarse){#pad{display:flex}#prompt{bottom:96px}}
+.busy #pad{display:none!important}
 @media(max-width:600px){#hud{width:180px;padding:8px 10px}#hud h1{font-size:24px}#list{font-size:13px}#list .who{display:none}
  #dtext{font-size:18px}.cbody,.dexgrid,.endgrid{grid-template-columns:minmax(0,1fr)}.cbody svg{max-width:180px}.dexlist{grid-template-columns:minmax(0,1fr)}#intro h2{font-size:40px}#dmeta{display:none}}
 </style>
@@ -566,6 +567,7 @@ function tick(dt){
  let dr=ry-pl.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));pl.rotation.y+=dr*Math.min(1,dt*10);
  setFace(P,(t%3.7)<.13?'blink':'idle');
  let near=-1;V.forEach((v,i)=>{if(Math.abs(pl.position.x-i*GAP)<2.1)near=i});S.near=near;
+ {const busy=S.mode!=='play';if(document.body.classList.contains('busy')!==busy){document.body.classList.toggle('busy',busy);if(busy)keys.l=keys.r=0}}
  const pr=$('#prompt'),showP=S.mode==='play'&&near>=0&&S.walkT==null;pr.style.display=showP?'block':'none';if(showP)pr.textContent=`空格 / 点我 · 和${V[near].type}聊聊`;
  vend.forEach((o,i)=>{const P=o.P,a=t-S.act[i],v=V[i];
   P.head.rotation.z=Math.sin(t*2+i)*.05;P.head.rotation.y=0;P.g.position.y=.3;P.g.rotation.x=0;P.up.position.y=Math.abs(Math.sin(t*2.2+i))*.03;
