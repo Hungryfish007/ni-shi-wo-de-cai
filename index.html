@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>你是我的菜</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"ZCOOL KuaiLe";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/zcool-kuaile.woff2") format("woff2")}</style>
 <style>
 /* VOICE: 俏皮、软萌，像早市里的吆喝
    IDEA: 一条早市小街，每个摊位住着一种T
@@ -92,7 +91,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:600px){#hud{width:180px;padding:8px 10px}#hud h1{font-size:24px}#list{font-size:13px}#list .who{display:none}
  #dtext{font-size:18px}.cbody,.dexgrid,.endgrid{grid-template-columns:minmax(0,1fr)}.cbody svg{max-width:180px}.dexlist{grid-template-columns:minmax(0,1fr)}#intro h2{font-size:40px}#dmeta{display:none}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="菜市场3D场景"></canvas>

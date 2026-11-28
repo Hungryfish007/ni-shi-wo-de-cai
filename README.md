@@ -8,4 +8,4 @@
 - 每位摊主都有自己的配音（ElevenLabs 生成），腔调T说粤语
 - 背景音乐和音效由 Web Audio 实时合成
 
-技术：three.js 0.170（CDN 加载）、单个 `index.html`，配音在 `voice/` 目录。
+技术：three.js 0.170（放在 `lib/`，不依赖外部 CDN）、站酷快乐体子集（放在 `fonts/`）、单个 `index.html`，配音在 `voice/` 目录。
